@@ -13,13 +13,31 @@ module Github
 end
 ```
 
-Parameters can also be used directly within your endpoints' paths:
+Parameters can also be used to route your endpoint itself:
 
 ```ruby
 module Github
   class API
     namespace :gists do
       param :id do
+        # GET /gists/:id
+        get { Gist.find(params[:id]) }
+      end
+    end
+  end
+end
+```
+
+If you require that your parameter have a certain structure, you can detail this by passing a Hash to `param` instead of a Symbol, where the key is the parameter name and the value is its structure as a Regex:
+
+```ruby
+module Github
+  class API
+    namespace :gists do
+      # Allows for both old IDs (auto-incrementing integers) and new IDs (20 character hashes)
+      param id: /^(\d+)|([0-9a-f]{20})$/i do
+        # Old: GET /gists/2831543
+        # New: GET /gists/69eb6c707b6f4a6c1391
         get { Gist.find(params[:id]) }
       end
     end
