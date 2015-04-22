@@ -1,4 +1,6 @@
-Parameters in Crepe are used in several ways. In your endpoints, any query parameters from the request are available in the `params` object:
+## The `params` hash
+
+In your endpoints, any query parameters from the request are available in `params`:
 
 ```ruby
 module Github
@@ -12,6 +14,10 @@ module Github
   end
 end
 ```
+
+`params` is a HashWithIndifferentAccess, so using `params['q']` would achieve the same result. Keep in mind: Crepe's `params` hash is frozen, as it should contain _only_ user input. If you find yourself wanting to alter what's in params, it should first be moved to a new object.
+
+## Routing
 
 Parameters can also be used to route your endpoint itself:
 
