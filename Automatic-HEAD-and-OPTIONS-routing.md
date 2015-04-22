@@ -15,6 +15,8 @@ module Github
 end
 ```
 
+You could make these requests:
+
 ```bash
 curl --include -X HEAD http://localhost:9292/gists/starred
 HTTP/1.1 200 OK
