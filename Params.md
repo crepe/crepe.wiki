@@ -12,3 +12,17 @@ module Github
   end
 end
 ```
+
+Parameters can also be used directly within your endpoints' paths:
+
+```ruby
+module Github
+  class API
+    namespace :gists do
+      param :id do
+        get { Gist.find(params[:id]) }
+      end
+    end
+  end
+end
+```
